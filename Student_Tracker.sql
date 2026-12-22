@@ -1,3 +1,15 @@
+-- Creating DataBase:
+CREATE DATABASE FinalProject;
+
+-- Using DataBase:
+USE FinalProject;
+
+-- Creating Departments table:
+CREATE TABLE Departments(      -- Creating Departments table first because we have to use it's primary key as a foreign key in another tables.
+  department_id INT PRIMARY KEY,
+  department_name VARCHAR(20) NOT NULL
+);
+
 -- Creating Students table:
 CREATE TABLE Students(
   student_id INT PRIMARY KEY,
@@ -20,12 +32,6 @@ CREATE TABLE Faculty(
   phone_number INT,
   department_id INT,
   FOREIGN KEY(department_id) REFERENCES Departments(department_id)
-);
-
--- Creating Departments table:
-CREATE TABLE Departments(
-  department_id INT PRIMARY KEY,
-  department_name VARCHAR(20) NOT NULL
 );
 
 -- Creating Courses table:
